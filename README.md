@@ -1,5 +1,9 @@
 # Rickshaw Fare Negotiator 🛺
 
+[![CI](https://github.com/Azan-Ahmed/rickshaw-fare-negotiator/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/rickshaw-fare-negotiator/actions/workflows/ci.yml)
+
+![Rickshaw Fare Negotiator mid-bargain on the Dhanmondi 27 to Science Lab route](docs/screenshot.png)
+
 A small bargaining game set in Dhaka. Pick a route, check the conditions — time of day, traffic, weather, and mama's mood — then negotiate a fair rickshaw fare before his patience runs out.
 
 **Live demo:** https://azan-ahmed.github.io/rickshaw-fare-negotiator/
