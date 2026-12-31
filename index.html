@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rickshaw Fare Negotiator — Dhaka Bargaining Game</title>
+<meta name="description" content="Negotiate a fair rickshaw fare across Dhaka. Read the route, weather and mama's mood, then bargain without making him walk away.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Rickshaw Fare Negotiator home">
+    <span class="brand-mark" aria-hidden="true">র</span>
+    <span>Rickshaw Fare<br>Negotiator</span>
+  </a>
+  <div class="top-stats" aria-label="Your record">
+    <span>Level <strong id="levelStat">1</strong></span>
+    <span>Saved <strong id="savingsStat">৳0</strong></span>
+    <span>Best <strong id="bestStat">—</strong></span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Dhaka · one route · one mama · no fixed meter</p>
+    <h1>“Mama, jaben?”</h1>
+    <p class="lede">He names a price. You name yours. Somewhere between the traffic jam and the rain is a fair fare — find it before his patience runs out.</p>
+  </section>
+
+  <section class="layout">
+    <div class="panel setup">
+      <div class="panel-head">
+        <h2>1. Pick a route</h2>
+        <button id="randomBtn" class="text-btn" type="button">↻ Randomise conditions</button>
+      </div>
+      <div id="routeGrid" class="route-grid" role="listbox" aria-label="Routes"></div>
+      <p class="fineprint">Distances are approximate road distances, for the game — not a fare chart.</p>
+
+      <h2 class="conditions-title">2. Conditions today</h2>
+      <div id="conditionGrid" class="condition-grid"></div>
+      <p class="hint">Rain, jam and late nights push the fair fare up. A cheerful mama pulls it down a little.</p>
+      <button id="startBtn" class="primary" type="button">Start bargaining →</button>
+    </div>
+
+    <div class="panel game" id="gamePanel" aria-live="polite">
+      <div class="ticket">
+        <div class="ticket-row">
+          <span class="ticket-label">Route</span>
+          <strong id="ticketRoute">Pick a route to begin</strong>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-label">Mama</span>
+          <strong id="ticketMama">—</strong>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-label">Round</span>
+          <strong id="ticketRound">—</strong>
+        </div>
+      </div>
+
+      <div class="mama-row">
+        <div class="avatar" aria-hidden="true">
+          <span class="avatar-face">🛺</span>
+        </div>
+        <div class="bubble">
+          <p id="dialogue">Route select koren, tarpor kotha boli. <span class="translation">(Pick a route, then we talk.)</span></p>
+          <p class="ask-line" id="askLine"></p>
+        </div>
+      </div>
+
+      <div class="patience">
+        <div class="patience-head">
+          <span>Mama's patience</span><span id="patienceLabel">—</span>
+        </div>
+        <div class="meter" role="progressbar" aria-label="Mama's patience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="patienceMeter">
+          <div id="patienceFill"></div>
+        </div>
+      </div>
+
+      <div class="offer-box" id="offerBox">
+        <label for="offerRange">Your offer</label>
+        <div class="offer-controls">
+          <input id="offerRange" type="range" min="10" max="200" step="5" value="60" disabled>
+          <div class="offer-input">
+            <span>৳</span>
+            <input id="offerInput" type="number" min="5" step="5" value="60" disabled aria-label="Offer in taka">
+          </div>
+        </div>
+        <div class="quick-row" id="quickRow"></div>
+        <button id="offerBtn" class="primary" type="button" disabled>Make offer</button>
+      </div>
+
+      <ol id="history" class="history" aria-label="Negotiation history"></ol>
+
+      <div id="result" class="result" hidden></div>
+      <div class="result-actions" id="resultActions" hidden>
+        <button id="nextBtn" class="primary" type="button">Next route →</button>
+        <button id="restartBtn" class="ghost" type="button">Restart from level 1</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How the fare works</h2>
+    <div class="how-grid">
+      <article><strong>Fair fare is hidden</strong><p>It's calculated from distance, time, traffic, weather and mood — and revealed only after the deal (or the walk-away).</p></article>
+      <article><strong>Mama starts high</strong><p>His first ask is well above fair. His real minimum drops a little every round, so patience pays — up to a point.</p></article>
+      <article><strong>Don't insult him</strong><p>Very low offers drain his patience fast. Three insulting lowballs and he pedals off, and you walk.</p></article>
+      <article><strong>Grades</strong><p>Finish at or below fair for an S. Every level brings a tougher mama with a higher floor and less patience.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built by Tafsirul Ahmed Azan · Works offline · No data leaves your browser</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
